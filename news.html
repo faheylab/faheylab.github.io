@@ -1,70 +1,195 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>News — Your Name</title>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="style.css">
+    <title>News — LAB NAME</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("theme");
+
+            if (savedTheme === "dark") {
+                document.documentElement.classList.add("dark");
+            }
+
+            else if (
+                savedTheme === null &&
+                window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+            ) {
+                document.documentElement.classList.add("dark");
+            }
+        })();
+    </script>
+
 </head>
+
 
 <body>
 
-<header>
-    <h1>Your Name</h1>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="bio.html">Bio</a>
-        <a href="news.html">News</a>
-        <a href="explainers/index.html">Explainers</a>
-        <a href="files/cv.pdf">CV</a>
-    </nav>
-</header>
+<nav class="top-nav">
+
+    <a href="index.html">Home</a>
+
+    <a href="research.html">Research</a>
+
+    <a href="news.html">News</a>
+
+    <a href="people.html">People</a>
+
+    <a href="publications.html">Publications</a>
+
+    <button
+        class="theme-toggle"
+        type="button"
+        onclick="toggleTheme()">
+        Light / Dark
+    </button>
+
+</nav>
+
 
 
 <main>
 
-<h1>News</h1>
+    <h1>News</h1>
 
 
-<article class="news-item" id="2026-example">
-
-    <div class="date">December 6, 2026</div>
-
-    <h2>Short descriptive headline</h2>
-
-    <p>
-        A paragraph or two describing the news item.
-        This can contain a
-        <a href="https://example.com">link to another website</a>.
-    </p>
-
-</article>
+    <div class="news-list">
 
 
-<article class="news-item" id="2026-another-item">
+        <article
+            class="news-item"
+            id="2026-12-example">
 
-    <div class="date">November 15, 2026</div>
+            <div class="news-date">
+                December 6, 2026
+            </div>
 
-    <h2>Another headline</h2>
+            <p>
+                A short laboratory news item goes here. It may contain
+                a <a href="https://example.com">link to another website</a>,
+                a paper, conference, institution, or other resource.
+            </p>
 
-    <p>
-        Another short update.
-    </p>
+        </article>
 
-</article>
 
+
+        <article
+            class="news-item"
+            id="2026-11-example">
+
+            <div class="news-date">
+                November 15, 2026
+            </div>
+
+            <p>
+                Another short item goes here. Entries need not have
+                headlines unless a particular item is substantial enough
+                that a headline would be useful.
+            </p>
+
+        </article>
+
+
+
+        <article
+            class="news-item"
+            id="2026-10-example">
+
+            <div class="news-date">
+                October 2, 2026
+            </div>
+
+            <p>
+                A student presented work at [conference], or a new
+                experiment began taking data, or a publication appeared.
+            </p>
+
+        </article>
+
+
+
+        <article
+            class="news-item"
+            id="2026-09-example">
+
+            <div class="news-date">
+                September 8, 2026
+            </div>
+
+            <p>
+                Another example item.
+            </p>
+
+        </article>
+
+
+
+        <article
+            class="news-item"
+            id="2026-08-example">
+
+            <div class="news-date">
+                August 20, 2026
+            </div>
+
+            <p>
+                Older news simply continues down the page in reverse
+                chronological order.
+            </p>
+
+        </article>
+
+
+    </div>
 
 </main>
 
+
+
 <footer>
-    <p>
-        <a href="index.html">Home</a>
-    </p>
+
+    LAB NAME · Department of Physics · Institution
+
 </footer>
 
+
+
+<script>
+
+    function toggleTheme() {
+
+        const root = document.documentElement;
+
+        root.classList.toggle("dark");
+
+        if (root.classList.contains("dark")) {
+            localStorage.setItem("theme", "dark");
+        }
+
+        else {
+            localStorage.setItem("theme", "light");
+        }
+    }
+
+</script>
+
+
 </body>
+
 </html>
