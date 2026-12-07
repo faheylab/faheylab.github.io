@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>People — LAB NAME</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css">
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem("theme");
+
+            if (savedTheme === "dark") {
+                document.documentElement.classList.add("dark");
+            }
+
+            else if (
+                savedTheme === null &&
+                window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+            ) {
+                document.documentElement.classList.add("dark");
+            }
+        })();
+    </script>
+
+</head>
+
+
+<body>
+
+
+<nav class="top-nav">
+
+    <a href="index.html">Home</a>
+
+    <a href="research.html">Research</a>
+
+    <a href="news.html">News</a>
+
+    <a href="people.html">People</a>
+
+    <a href="publications.html">Publications</a>
+
+    <button
+        class="theme-toggle"
+        type="button"
+        onclick="toggleTheme()">
+        Light / Dark
+    </button>
+
+</nav>
+
+
+
+<main>
+
+    <h1>People</h1>
+
+
+    <section class="person">
+
+        <h2>Principal Investigator</h2>
+
+        <h3>Your Name</h3>
+
+        <div class="person-role">
+            Assistant Professor of Physics
+        </div>
+
+        <p>
+            Your Name is an experimental physicist interested in
+            [brief research description]. Before joining
+            [Institution], he/she/they [brief previous appointment,
+            education, or other biographical information].
+        </p>
+
+        <p>
+            <a href="files/cv.pdf">Curriculum vitae</a>
+            ·
+            <a href="mailto:your-email@example.edu">Email</a>
+        </p>
+
+    </section>
+
+
+
+    <section>
+
+        <h2>Students</h2>
+
+
+        <div class="person">
+
+            <h3>Student Name</h3>
+
+            <div class="person-role">
+                Class of 2028 · Physics
+            </div>
+
+            <p>
+                Student Name works on [brief research project].
+            </p>
+
+        </div>
+
+
+        <div class="person">
+
+            <h3>Student Name</h3>
+
+            <div class="person-role">
+                Class of 2027 · Physics
+            </div>
+
+            <p>
+                Student Name works on [brief research project].
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <section>
+
+        <h2>Alumni</h2>
+
+        <div class="person">
+
+            <h3>Former Student Name</h3>
+
+            <div class="person-role">
+                Class of 2026
+            </div>
+
+            <p>
+                Research project: [topic].
+                Now at [institution, graduate program, employer, etc.].
+            </p>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<footer>
+
+    LAB NAME · Department of Physics · Institution
+
+</footer>
+
+
+
+<script>
+
+    function toggleTheme() {
+
+        const root = document.documentElement;
+
+        root.classList.toggle("dark");
+
+        if (root.classList.contains("dark")) {
+            localStorage.setItem("theme", "dark");
+        }
+
+        else {
+            localStorage.setItem("theme", "light");
+        }
+    }
+
+</script>
+
+
+</body>
+
+</html>
